@@ -58,7 +58,7 @@ for the DBUnit framework to be able to invoke `setUp` and `tearDown` `PHPUnit_Ex
          * A connection must be provided.
          *
          * @param PHPUnit_Extensions_Database_DB_IDatabaseConnection connection
-         * @return Testing_DBUnit_MultipleDatabase_DatabaseConfig_Builder
+         * @return PHPUnit_Extensions_MultipleDatabase_DatabaseConfig_Builder
          */
         public function connection($connection);
 
@@ -66,7 +66,7 @@ for the DBUnit framework to be able to invoke `setUp` and `tearDown` `PHPUnit_Ex
          * A data set must be provided.
          *
          * @param PHPUnit_Extensions_Database_DataSet_IDataSet dataSet
-         * @return Testing_DBUnit_MultipleDatabase_DatabaseConfig_Builder
+         * @return PHPUnit_Extensions_MultipleDatabase_DatabaseConfig_Builder
          */
         public function dataSet($dataSet);
 
@@ -74,7 +74,7 @@ for the DBUnit framework to be able to invoke `setUp` and `tearDown` `PHPUnit_Ex
          * Default set up operation is CLEAN_INSERT with cascading deletes.
          *
          * @param PHPUnit_Extensions_Database_Operation_IDatabaseOperation setUpOperation
-         * @return Testing_DBUnit_MultipleDatabase_DatabaseConfig_Builder
+         * @return PHPUnit_Extensions_MultipleDatabase_DatabaseConfig_Builder
          */
         public function setUpOperation($setUpOperation);
 
@@ -82,12 +82,12 @@ for the DBUnit framework to be able to invoke `setUp` and `tearDown` `PHPUnit_Ex
          * Default tear down operation is NONE.
          *
          * @param PHPUnit_Extensions_Database_Operation_IDatabaseOperation tearDownOperation
-         * @return Testing_DBUnit_MultipleDatabase_DatabaseConfig_Builder
+         * @return PHPUnit_Extensions_MultipleDatabase_DatabaseConfig_Builder
          */
         public function tearDownOperation($tearDownOperation);
 
         /**
-         * @return Testing_DBUnit_MultipleDatabase_DatabaseConfig_Builder
+         * @return PHPUnit_Extensions_MultipleDatabase_DatabaseConfig_Builder
          */
         public function build();
 
