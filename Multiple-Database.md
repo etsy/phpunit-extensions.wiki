@@ -1,4 +1,4 @@
-This is a tutorial for using [[https://github.com/etsy/phpunit-extensions/tree/master/PHPUnit/Extensions/DBUnit]].
+This is a tutorial for using [[https://github.com/etsy/phpunit-extensions/tree/master/PHPUnit/Extensions/MultipleDatabase]].
 
 [DBUnit](http://www.dbunit.org/) was originally written in Java to work with [JUnit](http://www.junit.org/).  It was then ported to PHP as an extension of PHPUnit ([see](http://www.phpunit.de/manual/current/en/database.html)).
 
