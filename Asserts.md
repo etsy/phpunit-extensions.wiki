@@ -51,7 +51,7 @@ This assert compares to strings as equal by trimming all leading and trailing wh
 >     // This will pass because both string after reducing white space are "spaces do not matter"
 >     PHPUnit_Extensions_Assert_More::assertStringMatchIgnoreWhitespace("spaces do not matter", "spaces\ndo\tnot matter ");
 >
->     // This will fail bause one string is equivalent to "spaces do not matter" 
+>     // This will fail bacause one string is equivalent to "spaces do not matter" 
 >     // and the other to "but the not whitespace characters do!"
 >     PHPUnit_Extensions_Assert_More::assertStringMatchIgnoreWhitespace("spaces do not matter", "but the not whitespace characters do!");
 
