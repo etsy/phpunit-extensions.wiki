@@ -1,7 +1,5 @@
 This is a tutorial for using [[https://github.com/etsy/phpunit-extensions/tree/master/PHPUnit/Extensions/Constraint]].
 
-# PHPUnit_Extensions_Constraint  
-***
 Constraints are derived from [Hamcrest](http://code.google.com/p/hamcrest) matchers.  Hamcrest is a framework for creating matchers, allowing match rules to be defined declaratively ([see](http://en.wikipedia.org/wiki/Hamcrest)).  In PHPUnit the two most common usages of constraints are:
 
 > * Creating new assertions with [`assertThat`](http://www.phpunit.de/manual/current/en/writing-tests-for-phpunit.html#writing-tests-for-phpunit.assertions.assertThat)
