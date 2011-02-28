@@ -3,7 +3,7 @@ This is a tutorial for using [[https://github.com/etsy/phpunit-extensions/tree/m
 [DBUnit](http://www.dbunit.org/) was originally written in Java to work with [JUnit](http://www.junit.org/).  It was then ported to PHP as an extension of PHPUnit ([as explained in the PHPUnit documentation](http://www.phpunit.de/manual/current/en/database.html)).
 
 ## Multiple Database Test Case
-DBUnit operates on the premise that the object under test accesses a single database, but many are moving to [Shard-ed Database Architectures](http://en.wikipedia.org/wiki/Shard_(database_architecture)) which results in a unit possibly having to talk to multiple database shards. Simply
+DBUnit operates on the premise that the object under test accesses a single database, but many projects are moving to [Sharded Database Architectures](http://en.wikipedia.org/wiki/Shard_(database_architecture)) which results in a unit possibly having to talk to multiple database shards. Simply
 
 * extend PHPUnit_Framework_MultipleDatabase_TestCase
 * override `protected function getDatabaseConfigs()`
