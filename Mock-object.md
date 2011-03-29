@@ -28,7 +28,7 @@ Previous to this extension there were two work-arounds:
 >         $mock
 >             ->expects($this->any())
 >             ->method('myMethod')
->             ->with($this->anything()
+>             ->with($this->anything())
 >             ->will($this->returnCallback($this, 'myMethodReturn'));
 >         ...
 >     }
