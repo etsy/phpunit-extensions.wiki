@@ -7,7 +7,7 @@ Sometimes it is ideal to stub a method such that the return corresponds to the p
 
 Previous to this extension there were two work-arounds:
 
-* Use `$this->at()`
+* **Bad Solution #1** Use `$this->at()`
 > **Example:**
 >     $mock
 >         ->expects($this->at(0))
@@ -22,7 +22,7 @@ Previous to this extension there were two work-arounds:
 >         ->will($this->returnValue(1));
   but this solution requires enforcing a strict invocation order which will lead to a very brittle test.
 
-* Use `$this->returnCallback()`
+* **Bad Solution #2** Use `$this->returnCallback()`
 > **Example:**
 >     ...
 >         $mock
