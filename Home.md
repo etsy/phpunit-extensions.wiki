@@ -1,6 +1,6 @@
 # Tutorials
 * [[Asserts]]
 * [[Constraints]]
-* [[MockObjects]]
+* [[Mock Object]]
 * [[Multiple Database]]
 * [[Ticket Listener]]
