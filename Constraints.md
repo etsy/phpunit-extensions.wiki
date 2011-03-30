@@ -31,7 +31,7 @@ This constraint requires that the size of the actual array is the same as the ex
 >     $object = $this->getMock('SomeClass')
 >         ->expects($this->any())
 >         ->method('doSomething')
->         ->with(new PHPUnit_Extensions_Constraint_HasItems(array(1, 2, 3)));
+>         ->with(new PHPUnit_Extensions_Constraint_SameSize(array(1, 2, 3)));
 >
 >     ...
 >
@@ -50,7 +50,7 @@ This constraint allows verifying that the actual content of the string is as exp
 >     $object = $this->getMock('SomeClass')
 >         ->expects($this->any())
 >         ->method('doSomething')
->         ->with(new PHPUnit_Extensions_Constraint_HasItems("spaces do not matter"));
+>         ->with(new PHPUnit_Extensions_Constraint_StringMatchIgnoreWhitespace("spaces do not matter"));
 >
 >     ...
 >
