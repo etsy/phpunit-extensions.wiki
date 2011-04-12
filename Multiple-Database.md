@@ -5,7 +5,7 @@ This is a tutorial for using [[https://github.com/etsy/phpunit-extensions/tree/m
 ## Multiple Database Test Case
 DBUnit operates on the premise that the object under test accesses a single database, but many projects are moving to [Sharded Database Architectures](http://en.wikipedia.org/wiki/Shard_(database_architecture)) which results in a unit possibly having to talk to multiple database shards. Simply
 
-* extend PHPUnit_Framework_MultipleDatabase_TestCase
+* extend PHPUnit_Extension_MultipleDatabase_TestCase
 * override `protected function getDatabaseConfigs()`
 * use the `PHPUnit_Extensions_MultipleDatabase_DatabaseConfig_Builder` to create a `PHPUnit_Extensions_MultipleDatabase_DatabaseConfig` object
 * return an array of the `PHPUnit_Extensions_MultipleDatabase_DatabaseConfig` objects
@@ -15,7 +15,7 @@ DBUnit operates on the premise that the object under test accesses a single data
         /**
          * @covers MyClass
          */
-        class MyClassTest extends PHPUnit_Framework_MultipleDatabase_TestCase {
+        class MyClassTest extends PHPUnit_Extension_MultipleDatabase_TestCase {
  
             ... test functions here ...
  
