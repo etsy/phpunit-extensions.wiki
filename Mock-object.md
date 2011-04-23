@@ -1,9 +1,10 @@
 This is a tutorial for using [[https://github.com/etsy/phpunit-extensions/tree/master/PHPUnit/Extensions/MockObject]].
 
-__UPDATE: PHPUnit 3.6 will have `$this->returnValueMap()`.  Please check that out.__
-
 # PHPUnit_Extensions_MockObject_Stub_ReturnMapping
 ***
+
+__UPDATE: PHPUnit 3.6 will have `$this->returnValueMap()`.  Please check that out.  It appears to support only $this->equalTo() usages of this extension.__
+
 Sometimes it is ideal to stub a method such that the return corresponds to the parameter list.
 
 Previous to this extension there were two work-arounds:
@@ -66,4 +67,4 @@ This extensions provides a solution that is less brittle than using `$this->at()
 
 > **More Examples:** [[https://github.com/etsy/phpunit-extensions/tree/master/PHPUnit/Extensions/MockObject/Stub/ReturnMappingTest.php]]
 
-__UPDATE: PHPUnit 3.6 will have `$this->returnValueMap()`.  Please check that out.__
+__UPDATE: PHPUnit 3.6 will have `$this->returnValueMap()`.  Please check that out.  It appears to support only $this->equalTo() usages of this extension.__
