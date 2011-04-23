@@ -65,3 +65,5 @@ This extensions provides a solution that is less brittle than using `$this->at()
 `->will()` takes a single `PHPUnit_Framework_MockObject_Stub`
 
 > **More Examples:** [[https://github.com/etsy/phpunit-extensions/tree/master/PHPUnit/Extensions/MockObject/Stub/ReturnMappingTest.php]]
+
+__UPDATE: PHPUnit 3.6 will have `$this->returnValueMap()`.  Please check that out.__
