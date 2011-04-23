@@ -1,5 +1,6 @@
 This is a tutorial for using [[https://github.com/etsy/phpunit-extensions/tree/master/PHPUnit/Extensions/MockObject]].
 
+__UPDATE: PHPUnit 3.6 will have `$this->returnValueMap()`.  Please check that out.__
 
 # PHPUnit_Extensions_MockObject_Stub_ReturnMapping
 ***
