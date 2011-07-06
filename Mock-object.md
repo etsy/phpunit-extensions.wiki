@@ -47,6 +47,7 @@ Previous to this extension there were two work-arounds:
 This extensions provides a solution that is less brittle than using `$this->at()` and removes the risk of growing logic in an arbitrary callback as with `$this->returnCallback()`.
 
 > **Example:**
+>
 >     $returnMapBuilder = new PHPUnit_Extensions_MockObject_Stub_ReturnMapping_Builder();
 >     $returnMapBuilder->addEntry()
 >         ->with(array('foo'))
