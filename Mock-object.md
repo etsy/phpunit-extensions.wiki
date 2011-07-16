@@ -9,8 +9,10 @@ Sometimes it is ideal to stub a method such that the return corresponds to the p
 
 Previous to this extension there were two work-arounds:
 
-* **Bad Solution #1** Use `$this->at()`
+**Bad Solution #1** Use `$this->at()`
+
 > **Example:**
+>
 >     $mock
 >         ->expects($this->at(0))
 >         ->method("myMethod")
@@ -22,19 +24,19 @@ Previous to this extension there were two work-arounds:
 >         ->method("myMethod")
 >         ->with('bar')
 >         ->will($this->returnValue(1));
-  but this solution requires enforcing a strict invocation order which will lead to a very brittle test.
+  
+but this solution requires enforcing a strict invocation order which will lead to a very brittle test.
 
-* **Bad Solution #2** Use `$this->returnCallback()`
+**Bad Solution #2** Use `$this->returnCallback()`
+
 > **Example:**
->     ...
+> 
 >         $mock
 >             ->expects($this->any())
 >             ->method('myMethod')
 >             ->with($this->anything())
 >             ->will($this->returnCallback($this, 'myMethodReturn'));
->         ...
->     }
->
+>         
 >     public function myMethodReturn($arg) {
 >         $returnVals = array(
 >             'foo' => 0,
@@ -42,7 +44,8 @@ Previous to this extension there were two work-arounds:
 >         );
 >         return $retVals[$arg];
 >     }
-  but this solution can lead to un-tested logic growing inside your test code.
+  
+but this solution can lead to un-tested logic growing inside your test code.
 
 This extensions provides a solution that is less brittle than using `$this->at()` and removes the risk of growing logic in an arbitrary callback as with `$this->returnCallback()`.
 
