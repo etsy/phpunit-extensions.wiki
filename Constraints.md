@@ -9,6 +9,7 @@ Constraints are derived from [Hamcrest](http://code.google.com/p/hamcrest) match
 This constraint requires that the actual array contains at least one of each of the expected items.
 
 > **Example:**
+>
 >     $object = $this->getMock('SomeClass')
 >         ->expects($this->any())
 >         ->method('doSomething')
@@ -22,12 +23,13 @@ This constraint requires that the actual array contains at least one of each of 
 >     // This will fail because we passed in an array that was missing a 1
 >     $object->doSomething(array(3, 2, 0));
 
-> **More Examples:** [[https://github.com/etsy/phpunit-extensions/tree/master/PHPUnit/Extensions/Constraint/HasItemsTest.php]]
+> **More Examples:** [[https://github.com/etsy/phpunit-extensions/blob/master/Tests/Extensions/Constraint/HasItemsTest.php]]
 
 ### PHPUnit_Extensions_Constraint_SameSize
 This constraint requires that the size of the actual array is the same as the expected
 
 > **Example:**
+>
 >     $object = $this->getMock('SomeClass')
 >         ->expects($this->any())
 >         ->method('doSomething')
@@ -41,12 +43,13 @@ This constraint requires that the size of the actual array is the same as the ex
 >     // This will fail because we passed in array that is not of size 3
 >     $object->doSomething(array(1, 1, 2, 3));
 
-> **More Examples:** [[https://github.com/etsy/phpunit-extensions/tree/master/PHPUnit/Extensions/Constraint/SameSize.php]]
+> **More Examples:** [[https://github.com/etsy/phpunit-extensions/blob/master/Tests/Extensions/Constraint/SameSizeTest.php]]
 
 ### PHPUnit_Extensions_Constraint_StringMatchIgnoreWhitespace
 This constraint allows verifying that the actual content of the string is as expected without needing to match leading or trailing whitespace, or having to get tabs and newlines correct.
 
 > **Example:**
+>
 >     $object = $this->getMock('SomeClass')
 >         ->expects($this->any())
 >         ->method('doSomething')
@@ -60,4 +63,4 @@ This constraint allows verifying that the actual content of the string is as exp
 >     // This will fail because this string is NOT equivalent to "spaces do not matter"
 >     $object->doSomething("but the not whitespace characters do!");
 
-> **More Examples:** [[https://github.com/etsy/phpunit-extensions/tree/master/PHPUnit/Extensions/Constraint/StringMatchIgnoreWhitespace.php]]
+> **More Examples:** [[https://github.com/etsy/phpunit-extensions/blob/master/Tests/Extensions/Constraint/StringMatchIgnoreWhitespaceTest.php]]
