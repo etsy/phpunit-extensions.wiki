@@ -1,4 +1,5 @@
 __Extension available from [Sebastian Bergmann](https://github.com/sebastianbergmann) as of PHPUnit 3.6__
+
 __No longer exists in the Etsy extensions as of v0.2.1__
 
 This is a tutorial for using [[https://github.com/sebastianbergmann/phpunit-ticketlistener-jira]].
