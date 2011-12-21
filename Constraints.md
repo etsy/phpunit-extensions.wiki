@@ -25,25 +25,9 @@ This constraint requires that the actual array contains at least one of each of 
 
 > **More Examples:** [[https://github.com/etsy/phpunit-extensions/blob/master/Tests/Extensions/Constraint/HasItemsTest.php]]
 
-### PHPUnit_Extensions_Constraint_SameSize
-This constraint requires that the size of the actual array is the same as the expected
+### PHPUnit_Extensions_Constraint_SameSize (Removed in v0.2.1)
 
-> **Example:**
->
->     $object = $this->getMock('SomeClass')
->         ->expects($this->any())
->         ->method('doSomething')
->         ->with(new PHPUnit_Extensions_Constraint_SameSize(array(1, 2, 3)));
->
->     ...
->
->     // This will pass because we passed in an array of size 3
->     $object->doSomething(array(4, 5, 6));
->
->     // This will fail because we passed in array that is not of size 3
->     $object->doSomething(array(1, 1, 2, 3));
-
-> **More Examples:** [[https://github.com/etsy/phpunit-extensions/blob/master/Tests/Extensions/Constraint/SameSizeTest.php]]
+Please use [`PHPUnit_Framework_Constraint_SameSize`](https://github.com/sebastianbergmann/phpunit/blob/3.6/PHPUnit/Framework/Constraint/SameSize.php) as PHPUnit 3.6
 
 ### PHPUnit_Extensions_Constraint_StringMatchIgnoreWhitespace
 This constraint allows verifying that the actual content of the string is as expected without needing to match leading or trailing whitespace, or having to get tabs and newlines correct.
