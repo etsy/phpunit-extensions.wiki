@@ -1,4 +1,6 @@
-This is a tutorial for using [[https://github.com/etsy/phpunit-extensions/tree/master/PHPUnit/Extensions/TicketListener]].
+__Extension available from [Sebastian Bergmann](https://github.com/sebastianbergmann) as of PHPUnit 3.6__
+
+This is a tutorial for using [[https://github.com/sebastianbergmann/phpunit-ticketlistener-jira]].
 
 PHPUnit has an extension point for adding a [Test Listener](http://www.phpunit.de/manual/current/en/extending-phpunit.html#extending-phpunit.PHPUnit_Framework_TestListener).  
 
