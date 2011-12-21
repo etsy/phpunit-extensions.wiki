@@ -20,7 +20,7 @@ This assert takes an array of expected items and checks to make sure at least on
 ### assertSameSize (Removed in v0.2.1)
 This assert takes an array of expected length and checks that the actual array is the same length.
 
-Please use version in the PHPUnit Framework: [[`$this->assertCount()`][http://www.phpunit.de/manual/current/en/writing-tests-for-phpunit.html#writing-tests-for-phpunit.assertions.assertCount]]
+Please use version in the PHPUnit Framework: [`$this->assertCount()`](http://www.phpunit.de/manual/current/en/writing-tests-for-phpunit.html#writing-tests-for-phpunit.assertions.assertCount)
 
 ### assertArrayEqualsNoOrder 
 This assert compares to arrays as equals if both arrays contain the same items and are of the same size.  This is functionally equivalent to using the 'canonicalize' parameter in `PHPUnit_Framework_Assert::assertEquals`, but the comparison does not depend on `sort()` and is more readable than a long parameter list.
