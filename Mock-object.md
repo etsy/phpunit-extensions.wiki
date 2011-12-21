@@ -72,8 +72,10 @@ This extensions provides a solution that is less brittle than using `$this->at()
 > **More Examples:** [[https://github.com/etsy/phpunit-extensions/tree/master/PHPUnit/Extensions/MockObject/Stub/ReturnMappingTest.php]]
 
 __New in v0.2.1__
+
 You can now specify a default return stub.
+
 >     $returnMapBuilder = new PHPUnit_Extensions_MockObject_Stub_ReturnMapping_Builder();
 >         ->setDefault($this->returnValue('default'));
 
-__UPDATE: PHPUnit 3.6 will have `$this->returnValueMap()`.  Please check that out.  It appears to support only $this->equalTo() usages of this extension.__
+__UPDATE: PHPUnit 3.6 will have `$this->returnValueMap()`.  Please check that out.  It appears to support only `$this->equalTo()` usages of this extension.__
