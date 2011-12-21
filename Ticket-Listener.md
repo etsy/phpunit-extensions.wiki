@@ -1,4 +1,5 @@
 __Extension available from [Sebastian Bergmann](https://github.com/sebastianbergmann) as of PHPUnit 3.6__
+__No longer exists in the Etsy extensions as of v0.2.1__
 
 This is a tutorial for using [[https://github.com/sebastianbergmann/phpunit-ticketlistener-jira]].
 
@@ -19,40 +20,47 @@ One particular class of test listeners are ticket listeners.  Ticket listeners l
 # Jira
 ***
 The Jira ticket listener set up requires Jira connection information:
-> * Jira WSDL
-> * Jira username
-> * Jira username's password
+
+* Jira WSDL
+* Jira username
+* Jira username's password
+
 >     <string>$wsdl</string>
 >     <string>$username</string>
 >     <string>$password</string>
 
 Jira allows customization of available statuses, so a list of open statuses
->     <array>
->       <element key="0">
->         <string>New</string>
->       </element>
->       <element key="1">
->         <string>In Progress</string>
->       </element>
->       <element key="2">
->         <string>Reopened</string>
->       </element>
->     </array>
+
+>      <array>
+>        <element key="0">
+>          <string>New</string>
+>        </element>
+>        <element key="1">
+>          <string>In Progress</string>
+>        </element>
+>        <element key="2">
+>          <string>Reopened</string>
+>        </element>
+>      </array>
+
 and a list of closed statuses
->     <array>
->       <element key="0">
->         <string>Completed</string>
->       </element>
->       <element key="1">
->         <string>Closed</string>
->       </element>
->     </array>
+
+>      <array>
+>        <element key="0">
+>          <string>Completed</string>
+>        </element>
+>        <element key="1">
+>          <string>Closed</string>
+>        </element>
+>      </array>
 
 Jira then resolves and reopens via workflow actions, so the last two parameters that need to be specified are those workflow actions.
->     <string>Resolve Issue</string>
->     <string>Reopen Issue</string>
+
+>      <string>Resolve Issue</string>
+>      <string>Reopen Issue</string>
 
 Put all of this together into a PHPUnit XML listener specification.
+
 >     <listeners>
 >       <listener class="PHPUnit_Extensions_TicketListener_Jira">
 >         <arguments>
