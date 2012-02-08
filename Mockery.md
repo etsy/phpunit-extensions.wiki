@@ -103,4 +103,8 @@ This test case does not override `$this->getMock()` or `$this->getMockBuilder()`
 ### --strict
 
 Through some naughty implementations, the expectations on mockery mocks are included in the assertion count for the test, so now you can run tests using mockery that will pass the `--strict` standards.
+
+### Further Examples
+
+[The Tests](https://github.com/etsy/phpunit-extensions/tree/master/Tests/Extensions/Mockery)
     
