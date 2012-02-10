@@ -50,7 +50,7 @@ In your test code, simply wrap your object with `PHPUnit_Extensions_Helper_Acces
 
         protected setUp() {
             parent::setUp();
-            $this->accessible = new AccessibleObject(new ObjectWithPrivate());
+            $this->accessible = new PHPUnit_Extensions_Helper_AccessibleObject(new ObjectWithPrivate());
         }
     }
 
