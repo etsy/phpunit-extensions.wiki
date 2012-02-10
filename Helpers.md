@@ -1,4 +1,4 @@
-This is a tutorial for using [[https://github.com/etsy/phpunit-extensions/tree/master/PHPUnit/Extensions/Helpers]].
+This is a tutorial for using [[https://github.com/etsy/phpunit-extensions/tree/master/PHPUnit/Extensions/Helper]].
 
 In a unit test there should be absolutely no control structures.
 
@@ -71,5 +71,5 @@ Since `myAccessiblePrivateMethod()` is annotated, it will be callable as though 
 
 ### Further Examples
 
-[The Tests](https://github.com/etsy/phpunit-extensions/tree/master/Tests/Extensions/Helpers/AccessibleObjectTest.php)
+[The Tests](https://github.com/etsy/phpunit-extensions/tree/master/Tests/Extensions/Helper/AccessibleObjectTest.php)
     
