@@ -66,7 +66,7 @@ Since `myInaccessiblePrivateMethod()` is **not** annotated, it will through a `R
 Since `myAccessiblePrivateMethod()` is annotated, it will be callable as though it were an accessible method call on the original object:
 
     public function testAccessible() {
-        $this->assertEquals('wunderbar', $this->accessible->myAccessiblePrivateMethod());
+        $this->assertEquals('accessible', $this->accessible->myAccessiblePrivateMethod());
     }
 
 ### Further Examples
