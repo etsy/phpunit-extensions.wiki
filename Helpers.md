@@ -54,7 +54,7 @@ In your test code, simply wrap your object with `PHPUnit_Extensions_Helper_Acces
         }
     }
 
-Since `myInaccessiblePrivateMethod()` is **not** annotated, it will through a `ReflectionException` when called:
+Since `myInaccessiblePrivateMethod()` is **not** annotated, it will throw a `ReflectionException` when called:
 
     /**
      * @expectedException ReflectionException
