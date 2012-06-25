@@ -95,3 +95,23 @@ This constraint allows verifying that the actual content of the string is as exp
 >     $object->doSomething("but the not whitespace characters do!");
 
 > **More Examples:** [[https://github.com/etsy/phpunit-extensions/blob/master/Tests/Extensions/Constraint/StringMatchIgnoreWhitespaceTest.php]]
+
+### PHPUnit_Extensions_Constraint_ArrayHasKeyValuePair
+This constraint requires that the actual array contains a particular key and value pair.
+
+> **Example:**
+>
+>     $object = $this->getMock('SomeClass')
+>         ->expects($this->any())
+>         ->method('doSomething')
+>         ->with(new PHPUnit_Extensions_Constraint_ArrayHasKeyValuePair('key', 'value'));
+>
+>     ...
+>
+>     // This will pass because we passed in an array that contains at least a 1, a 2, and a 3
+>     $object->doSomething(array('key' => 'value');
+>
+>     // This will fail because we passed in that does not pair 'key' with 'value'.
+>     $object->doSomething(array('key' => 'not_value', 'not_key' => 'value'));
+
+> **More Examples:** [[https://github.com/etsy/phpunit-extensions/blob/master/Tests/Extensions/Constraint/ArrayHasKeyValuePairTest.php]]
