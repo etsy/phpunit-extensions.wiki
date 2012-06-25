@@ -49,3 +49,23 @@ This assert compares to strings as equal by trimming all leading and trailing wh
 >     PHPUnit_Extensions_Assert_More::assertStringMatchIgnoreWhitespace("spaces do not matter", "but the not whitespace characters do!");
 
 > **More Examples:** [[https://github.com/etsy/phpunit-extensions/tree/master/PHPUnit/Extensions/Assert/MoreTest.php]]
+
+### assertArrayHasKeyValuePair 
+This assert takes an array of expected items and checks to make sure that a particular key and value pair exists.
+
+> **Example:**
+>     // This will pass because $actual contains 'key' paired with 'value'
+>     PHPUnit_Extensions_Assert_More::assertArrayHasKeyValuePair(
+>         'key',
+>         'value',
+>         array('key' => 'value', 'key1' =>'value1')
+>     );
+> 
+>     // This will fail because the $actual array does not pair 'key' with 'value'
+>     PHPUnit_Extensions_Assert_More::assertHasItems(
+>         'key',
+>         'value',
+>         array('key' => 'not_value', 'not_key' => 'value')
+>     );
+
+> **More Examples:** [[https://github.com/etsy/phpunit-extensions/tree/master/PHPUnit/Extensions/Assert/MoreTest.php]]
