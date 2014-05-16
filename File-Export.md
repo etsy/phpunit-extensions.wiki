@@ -63,23 +63,23 @@ Differences found between exported file and variable
 
 ## Typical work flow
 
-### Build your test methods
+### 1. Build your test methods
 
 Extend your class like the example above, and build your test methods as normal.  Whenever you hit a complicated structure, call *assertExportCompare*.  Often there are dynamic elements to the structure that should be unset first, so that you are only comparing parts of the structure *that will be the same with every call to phpunit*.
 
-### Save the export files
+### 2. Save the export files
 
 Save your export files with either --save-exports or --save-all-exports. To be methodical, you normally would use the *--filter* option to select the method and *--save-exports* at the end to save the export files.
 
-### Review and manually validate the exported files
+### 3. Review and manually validate the exported files
 
 This is the most critical step.  Look carefully at the output of the exported file, and review every element.  If there are any problems, fix your code and save again.
 
-### Run phpunit without exporting files
+### 4. Run phpunit without exporting files
 
 When you run phpunit normally, no export files will be saved, and it will compare against the existing saved export files.
 
-### Fixing problems
+### 5. Fixing problems
 
 If a difference is found and an exception is thrown, investigate the problem, fix your code and, if necessary, save your exported files again. *Always carefully validate after saving.*  
 
