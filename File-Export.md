@@ -85,7 +85,7 @@ If a difference is found and an exception is thrown, investigate the problem, fi
 
 ## Export file backups
 
-When saving export files, if difference is discovered between the old and new exports, the old export files are saved in a backup subdirectory that includes the date and time in the directory name.  If no differences are found, the backup export files are removed.  
+When saving export files, if a difference is discovered between the old and new exports, the old export files are saved in a backup subdirectory that includes the date and time in the directory name.  A message appears notifying the developer of the changes. If no differences are found, the backup export files are removed.  
 
 ## Version control
 
