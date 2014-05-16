@@ -2,13 +2,13 @@ This is a tutorial for using the FileExport PHPUnit extension.
 
 ## Comparing large data elements
 
-Unit testing can be painful.  Building robust tests is time consuming, particularly when looking at large data structures.  If only there was some way to automate the building of assert statements.  This extension may help you.  Rather than trying to break apart a large object or array, you can simply make the call:
+Unit testing can be painful.  Building robust tests is time consuming, particularly when looking at large data structures.  If you are validating large objects or arrays, this extension may help you.  Rather than trying to break them down into small individual assert statements, you can simply make the call:
 
 ```
-$this->assertExportCompare($whatever);
+$this->assertExportCompare($someBigObjectOrArray);
 ```
 
-This will compare the var_export of the element against a previously saved file.  
+This will compare the var_export of the element against a previously export into a file.  
 
 ## Initial configuration
 
@@ -33,9 +33,9 @@ There are two command-line options for saving the export files:
 - *--save-exports* - save the export files for one method
 - *--save-all-exports* - save all the export files for all methods
 
-It's recommended that you use *--save-exports* so that you can carefully compare you results.  Saving all the exports at one time could allow you to overlook any issues.
+It's recommended that you use *--save-exports* so that you can carefully compare you results.  Saving all the exports at one time could allow you to overlook any issues, and you may unintentionally overlook changed export files.
 
-This options must be placed *after* any standard PHPUnit options.  For example:
+The options must be placed *after* any standard PHPUnit options.  For example:
 
 ```
 phpunit --filter test_getCaseOverview Example.uut.php --save-exports
@@ -47,7 +47,7 @@ The files are saved in a subdirectory named *phpunit_exports* in the same direct
 phpunit_exports/TopName-SubName-ExampleTest/test_getCaseOverview.1
 ```
 
-The file simply contains the contents of *var_export* for that given variable.  The file name has an index which will increment with each call to  *assertExportCompare* in a method.
+The file simply contains the contents of *var_export* for that given variable.  The file name has an index which will increment with each call to  *assertExportCompare* in the same method (i.e. if you compare multiple structures, the same filename will be used, but the number will increment).
 
 ### When the assert fails
 
@@ -71,18 +71,32 @@ Extend your class like the example above, and build your test methods as normal.
 
 Save your export files with either --save-exports or --save-all-exports. To be methodical, you normally would use the *--filter* option to select the method and *--save-exports* at the end to save the export files.
 
-### Review the exported files
+### Review and manually validate the exported files
 
-This is a critical step.  Look carefully at the output of the exported file, and review every element.  If there are any problems, fix your code and save again.
+This is the most critical step.  Look carefully at the output of the exported file, and review every element.  If there are any problems, fix your code and save again.
 
 ### Run phpunit without exporting files
 
-If you are exporting to a file, *assertExportCompare* will not fail.  It's only actually testing when comparing against the exported file.
+When you run phpunit normally, no export files will be saved, and it will compare against the existing saved export files.
 
 ### Fixing problems
 
-If a difference is found and an exception is thrown, investigate the problem, fix your code and, if necessary, save your exported files again.  
+If a difference is found and an exception is thrown, investigate the problem, fix your code and, if necessary, save your exported files again. *Always carefully validate after saving.*  
 
 ## Export file backups
 
-When saving export files, if difference is discovered between the old and new exports, the old export files are saved in a backup directory that includes the date and time in the directory name.  If no differences are found, the backup export files are removed.  
+When saving export files, if difference is discovered between the old and new exports, the old export files are saved in a backup subdirectory that includes the date and time in the directory name.  If no differences are found, the backup export files are removed.  
+
+## Version control
+
+It's recommended that you save the export files under version control (e.g. git).  Typically there is no need to save the backup directories; these should be removed after any changes have been investigated.
+
+## Documentation of output
+
+The export files can be used an documentation reference, providing developers with the exact output of a method.
+
+## Limitations
+
+This extension works very well in creating unit tests for complicated existing methods. But it may be of little value when creating tests beforehand, i.e. test-driven development.
+
+The extension may also make unit testing too easy to build, removing the deliberate exercise of manually composing robust tests of a method's output.
