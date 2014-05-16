@@ -23,8 +23,8 @@ class Example_uut extends PHPUnit_FileExport_TestCase {
 
 There are two command-line options for saving the export files:
 
-** *--save-exports* - save the export files for one method
-** *--save-all-exports* - save all the export files for all methods
+- *--save-exports* - save the export files for one method
+- *--save-all-exports* - save all the export files for all methods
 
 It's recommended that you use *--save-exports* so that you can carefully compare you results.  Saving all the exports at one time could allow you to overlook any issues.
 
