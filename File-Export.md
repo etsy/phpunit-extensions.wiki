@@ -15,6 +15,7 @@ This will compare the var_export of the element against a previously saved file.
 To use the file export class, extend the abstract class:
 ```
 require_once('YOUR-PATH/PHPUnit/Extensions/FileExport/FileExportCompare.php')
+
 class Example_uut extends PHPUnit_FileExport_TestCase {
 }
 ```
