@@ -10,6 +10,12 @@ $this->assertExportCompare($someBigObjectOrArray);
 
 This will compare the var_export of the element against a previously export into a file.  
 
+## Download of file export PHPUnit extension
+
+The extension can be downloaded here:
+
+https://github.com/aiqui/phpunit-extensions/tree/master/PHPUnit/Extensions/FileExport
+
 ## Initial configuration
 
 To use the file export class, extend the abstract class:
