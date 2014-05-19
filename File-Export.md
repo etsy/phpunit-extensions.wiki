@@ -21,11 +21,11 @@ https://github.com/aiqui/phpunit-extensions/tree/master/PHPUnit/Extensions/FileE
 To use the file export class, extend the abstract class:
 
 ```
-require_once('YOUR-PATH/PHPUnit/Extensions/FileExport/FileExportCompare.php')
+require_once('PATH-TO-EXTENSION/FileExportCompare.php')
 
 namespace TopName\SubName;
 
-class ExampleTest extends PHPUnit_FileExport_TestCase {
+class ExampleTest extends \PHPUnit_FileExport_TestCase {
     public function test_getCaseOverview() {
         $this->oSomeObj = new Whatever();
         $this->assertExportCompare($this->oSomeObj->getCaseOverview());
