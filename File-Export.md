@@ -57,7 +57,7 @@ The file simply contains the contents of *var_export* for that given variable.  
 
 ### When the assert fails
 
-The export assertion takes the output of the variable via var_export, saving it to a temporary file, and comparing the output to the export file via shell call to diff.  When it fails, you would see something like this:
+The export assertion takes the output of the variable via var_export, saving it to a temporary file, and comparing the output to the export file via a shell call to diff.  When it fails, you would see something like this:
 
 ```
 1) TopName\SubName\ExampleTest::test_getCaseOverview
