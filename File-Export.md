@@ -8,13 +8,24 @@ Unit testing can be painful.  Building robust tests is time consuming, particula
 $this->assertExportCompare($someBigObjectOrArray);
 ```
 
-This will compare the var_export of the element against an export file that was saved earlier.  
+This will compare the var_export of the element against a previously saved export file.  These export files should be saved into your repository.  They can be easily updated as your project changes.  
 
 ## Download of file export PHPUnit extension
 
 The extension can be downloaded here:
 
 https://github.com/aiqui/phpunit-extensions/tree/master/PHPUnit/Extensions/FileExport
+
+## Limitation of custom options in phpunit
+
+This extension uses custom command-line options, but currently PHPUnit will throw an exception when encountering unknown options.  To resolve this problem, comment out one line of code in the file phpunit/src/Util/Getopt.php in the method parseLongOption:
+
+```
+161c161
+<         throw new PHPUnit_Framework_Exception("unrecognized option --$opt");
+---
+> //        throw new PHPUnit_Framework_Exception("unrecognized option --$opt");
+```
 
 ## Initial configuration
 
@@ -44,7 +55,7 @@ It's recommended that you use *--save-exports* so that you can carefully compare
 The options must be placed *after* any standard PHPUnit options.  For example:
 
 ```
-phpunit --filter test_getCaseOverview Example.uut.php --save-exports
+phpunit --filter test_getCaseOverview --save-exports Example.uut.php 
 ```
 
 The files are saved in a subdirectory named *phpunit_exports* in the same directory where phpunit is run.  A subdirectory with name of the class is created inside of *phpunit_exports*.  If the class uses PHP namespaces, the directory includes the namespaces separated by hyphens (to avoid the inane use of backslashes).   
