@@ -8,7 +8,7 @@ Unit testing can be painful.  Building robust tests is time consuming, particula
 $this->assertExportCompare($someBigObjectOrArray);
 ```
 
-This will compare the var_export of the element against a previously saved export file.  These export files should be saved into your repository.  They can be easily updated as your project changes.  
+This will compare the var_export of the element against a previously saved export file.  These export files should be saved into your repository.  They can be easily updated as your project changes.  And you can reference this files to find exact output of methods in the future.
 
 ## Download of file export PHPUnit extension
 
@@ -114,6 +114,4 @@ The export files can be used an documentation reference, providing developers wi
 
 ## Limitations
 
-This extension works very well in creating unit tests for complicated existing methods. But it may be of little value when creating tests beforehand, i.e. test-driven development.
-
-The extension may also make unit testing too easy to build, removing the deliberate exercise of manually composing robust tests of a method's output.
+Validating complicated objects and arrays is very easy with this extension.  But that also removes the deliberate exercise of manually composing many assert statements.  Furthermore, developers can overlook problems if they are not paying attention to the differences in the export files.  It can greatly cut down the time to build unit tests, but developers must be diligent when reviewing the exports.
