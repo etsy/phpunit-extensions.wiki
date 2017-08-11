@@ -92,4 +92,8 @@ for the DBUnit framework to be able to invoke `setUp` and `tearDown` `PHPUnit_Ex
         public function build();
 
 
+# Comments:
+## Would be Multiple Database Extension compatible with PHPHUnit 6.3 ?
+how to port all tests to PHPHUnit 6.3?
+PHP Fatal error:  Interface 'PHPUnit_Extensions_Database_Operation_IDatabaseOperation' not found
 
