@@ -44,7 +44,7 @@ There are two command-line options for saving the export files:
 - *save-exports* - save the export files for one method
 - *save-all-exports* - save all the export files for all methods
 
-It's recommended that you use *save-exports* so that you can carefully compare you results.  Saving all the exports at one time could allow you to overlook any issues, and you may unintentionally overlook changed export files.
+It's recommended that you use *save-exports* so that you can carefully compare you results.  Saving all the exports at one time could allow you to overlook any issues.  Assuming your export files are saved in git, running *git diff* will quickly show you the changes.
 
 The options must be placed *after* any standard PHPUnit options.  For example:
 
