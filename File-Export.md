@@ -18,14 +18,7 @@ https://github.com/aiqui/phpunit-extensions/tree/master/PHPUnit/Extensions/FileE
 
 ## Limitation of custom options in phpunit
 
-This extension uses custom command-line options, but currently PHPUnit will throw an exception when encountering unknown options.  To resolve this problem, comment out one line of code in the file phpunit/src/Util/Getopt.php in the method parseLongOption:
-
-```
-161c161
-<         throw new PHPUnit_Framework_Exception("unrecognized option --$opt");
----
-> //        throw new PHPUnit_Framework_Exception("unrecognized option --$opt");
-```
+This extension uses custom command-line options, but currently PHPUnit will throw an exception when encountering unknown options.  To resolve this problem, the options must be added at the end of the call, without any prefix hyphens.
 
 ## Initial configuration
 
@@ -40,6 +33,7 @@ class ExampleTest extends \PHPUnit_FileExport_TestCase {
     public function test_getCaseOverview() {
         $this->oSomeObj = new Whatever();
         $this->assertExportCompare($this->oSomeObj->getCaseOverview());
+    }
 }
 ```
 
@@ -47,15 +41,15 @@ class ExampleTest extends \PHPUnit_FileExport_TestCase {
 
 There are two command-line options for saving the export files:
 
-- *--save-exports* - save the export files for one method
-- *--save-all-exports* - save all the export files for all methods
+- *save-exports* - save the export files for one method
+- *save-all-exports* - save all the export files for all methods
 
-It's recommended that you use *--save-exports* so that you can carefully compare you results.  Saving all the exports at one time could allow you to overlook any issues, and you may unintentionally overlook changed export files.
+It's recommended that you use *save-exports* so that you can carefully compare you results.  Saving all the exports at one time could allow you to overlook any issues, and you may unintentionally overlook changed export files.
 
 The options must be placed *after* any standard PHPUnit options.  For example:
 
 ```
-phpunit --filter test_getCaseOverview --save-exports Example.uut.php 
+phpunit --filter test_getCaseOverview Example.uut.php save-exports
 ```
 
 The files are saved in a subdirectory named *phpunit_exports* in the same directory where phpunit is run.  A subdirectory with name of the class is created inside of *phpunit_exports*.  If the class uses PHP namespaces, the directory includes the namespaces separated by hyphens (to avoid the inane use of backslashes).   
@@ -114,4 +108,4 @@ The export files can be used an documentation reference, providing developers wi
 
 ## Limitations
 
-Validating complicated objects and arrays is very easy with this extension.  But that also removes the deliberate exercise of manually composing many assert statements.  Furthermore, developers can overlook problems if they are not paying attention to the differences in the export files.  It can greatly cut down the time to build unit tests, but developers must be diligent when reviewing the exports.
+Consistently validating complicated objects and arrays is easy with this extension.  But that also removes the deliberate exercise of manually composing the assert statements for each value.  Furthermore, developers can overlook problems if they are not paying attention to the differences in the export files.  This can greatly reduced the time to build unit tests, but developers must diligently review any changed exports.
