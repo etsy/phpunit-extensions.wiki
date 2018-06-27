@@ -80,7 +80,7 @@ Extend your class like the example above, and build your test methods as normal.
 
 ### 2. Save the export files
 
-Save your export files with either --save-exports or --save-all-exports. To be methodical, you normally would use the *--filter* option to select the method and *--save-exports* at the end to save the export files.
+Save your export files with either *save-exports* or *save-all-exports*. To be methodical, you normally would use the *--filter* option to select the method and *save-exports* at the end to save the export files.
 
 ### 3. Review and manually validate the exported files
 
