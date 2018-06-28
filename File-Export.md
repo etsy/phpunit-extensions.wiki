@@ -16,10 +16,6 @@ The extension can be downloaded here:
 
 https://github.com/aiqui/phpunit-extensions/tree/master/PHPUnit/Extensions/FileExport
 
-## Limitation of custom options in phpunit
-
-This extension uses custom command-line options, but currently PHPUnit will throw an exception when encountering unknown options.  To resolve this problem, the options must be added at the end of the call, without any prefix hyphens.
-
 ## Initial configuration
 
 To use the file export class, extend the abstract class:
@@ -37,6 +33,9 @@ class ExampleTest extends \PHPUnit_FileExport_TestCase {
 }
 ```
 
+## Limitation of custom options in phpunit
+
+This extension uses custom command-line options, but currently PHPUnit will throw an exception when encountering unknown options.  To resolve this problem, the options for this extension must be added at the end of the call, without any prefix hyphens.
 ## How to save exported elements
 
 There are two command-line options for saving the export files:
