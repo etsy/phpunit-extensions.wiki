@@ -22,8 +22,6 @@ In general you should never be in a position to do this, but many feel like they
 * Override all `protected` (should be `private`) methods you would like to test in isolation to be `public`
 * Test the new child class instead of the actual class
 
-You could also follow Sebastian Bergmann's post [Testing Your Privates](http://sebastian-bergmann.de/archives/881-Testing-Your-Privates.html), but then you would be adding logic to your tests, nasty reflection logic at that.
-
 **Note:** You will not be able to use AccessibleObject to call into private methods involving reference parameters. Until [variadics](https://wiki.php.net/rfc/variadics) and [argument unpacking](https://wiki.php.net/rfc/argument_unpacking) are unveiled in PHP 5.6, the most reasonable workarounds are (unfortunately) to make the method public within the class, or perhaps more attractively, to factor the method out into the public interface of a new class.
 
 ### Production Code
