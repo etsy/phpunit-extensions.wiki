@@ -44,22 +44,23 @@ In your production code, annotate any `private` and `protected` methods that you
 
 In your test code, simply wrap your object with `PHPUnit_Extensions_Helper_AccessibleObject`:
 
+    // alias the namespace
+    use PHPUnit\Extensions\Helper\AccessibleObject;
+
     class ObjectWithPrivateTest extends PHPUnit_Framework_TestCase {
 
         private $accessible;
 
         protected setUp() {
             parent::setUp();
-            $this->accessible = new PHPUnit_Extensions_Helper_AccessibleObject(new ObjectWithPrivate());
+            $this->accessible = new AccessibleObject(new ObjectWithPrivate());
         }
     }
 
 Since `myInaccessiblePrivateMethod()` is **not** annotated, it will throw a `ReflectionException` when called:
 
-    /**
-     * @expectedException ReflectionException
-     */
     public function testInaccessible() {
+        $this->expectException(ReflectionException::class);
         $this->accessible->myInaccessiblePrivateMethod();
     }
 
