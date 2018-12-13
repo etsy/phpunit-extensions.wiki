@@ -12,7 +12,7 @@ This will compare the var_export of the element against a previously saved expor
 
 ## Installation
 
-The file export PHPUnit extension is currently forked and waiting merge into the master.  To install now, the following parameters can be added to composer.json:
+The file export PHPUnit extension is currently forked and awaiting merge into the master.  To install now, the following parameters can be added to composer.json:
 
 ```
 {
@@ -21,7 +21,7 @@ The file export PHPUnit extension is currently forked and waiting merge into the
            "type": "git",
            "url": "https://github.com/aiqui/phpunit-extensions"
        }
-  ],
+  ]
   "require": {
     	"etsy/phpunit-extensions": "dev-master"
   }
