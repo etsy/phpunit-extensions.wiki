@@ -10,22 +10,32 @@ $this->assertExportCompare($someBigObjectOrArray);
 
 This will compare the var_export of the element against a previously saved export file.  These export files should be saved into your repository.  They can be easily updated as your project changes.  And you can reference the files to find exact output of methods in the future.
 
-## Download of file export PHPUnit extension
+## Installation
 
-The extension can be downloaded here:
+The file export PHPUnit extension is currently forked and waiting merge into the master.  To install now, the following parameters can be added to composer.json:
 
-https://github.com/aiqui/phpunit-extensions/tree/master/PHPUnit/Extensions/FileExport
+```
+{
+   "repositories": [
+       {
+           "type": "git",
+           "url": "https://github.com/aiqui/phpunit-extensions"
+       }
+  ],
+  "require": {
+    	"etsy/phpunit-extensions": "dev-master"
+  }
+}
+```
+
+Run *composer install* and be sure to include *vendor/autoload.php* in your PHP code to get the proper classes.
 
 ## Initial configuration
 
 To use the file export class, extend the abstract class:
 
 ```
-require_once('PATH-TO-EXTENSION/FileExportCompare.php')
-
-namespace TopName\SubName;
-
-class ExampleTest extends \PHPUnit_FileExport_TestCase {
+class ExampleTest extends \PHPUnit\Extensions\FileExport\TestCase {
     public function test_getCaseOverview() {
         $this->oSomeObj = new Whatever();
         $this->assertExportCompare($this->oSomeObj->getCaseOverview());
@@ -35,7 +45,8 @@ class ExampleTest extends \PHPUnit_FileExport_TestCase {
 
 ## Limitation of custom options in phpunit
 
-This extension uses custom command-line options, but currently PHPUnit will throw an exception when encountering unknown options.  To resolve this problem, the options for this extension must be added at the end of the call, without any prefix hyphens.
+This extension uses custom command-line options, but PHPUnit will throw an exception when encountering unknown options.  So the options for this extension must be added at the end of the call, without any prefix hyphens.
+
 ## How to save exported elements
 
 There are two command-line options for saving the export files:
@@ -43,7 +54,7 @@ There are two command-line options for saving the export files:
 - *save-exports* - save the export files for one method
 - *save-all-exports* - save all the export files for all methods
 
-It's recommended that you use *save-exports* so that you can carefully compare you results.  Saving all the exports at one time could allow you to overlook any issues.  Assuming your export files are saved in git, running *git diff* will quickly show you the changes.
+It's recommended that you use *save-exports* so that you can carefully compare you results, rather than saving all the exports at once via *save-all-exports*.  Assuming your export files are saved in git, running *git diff* will quickly show you the changes.
 
 The options must be placed *after* any standard PHPUnit options.  For example:
 
@@ -51,7 +62,7 @@ The options must be placed *after* any standard PHPUnit options.  For example:
 phpunit --filter test_getCaseOverview Example.uut.php save-exports
 ```
 
-The files are saved in a subdirectory named *phpunit_exports* in the same directory where phpunit is run.  A subdirectory with name of the class is created inside of *phpunit_exports*.  If the class uses PHP namespaces, the directory includes the namespaces separated by hyphens (to avoid the inane use of backslashes).   
+The files are saved in a subdirectory named *phpunit_exports* in the same directory where phpunit is run.  A subdirectory with name of the class is created inside of *phpunit_exports*.  If the class uses PHP namespaces, the directory includes the namespaces separated by hyphens (to avoid problematic backslashes).   
 
 ```
 phpunit_exports/TopName-SubName-ExampleTest/test_getCaseOverview.1
